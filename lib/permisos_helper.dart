@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class PermisosHelper {
-  /// Flujo completo: verificar -> diálogo educativo -> prompt del sistema -> manejar respuesta.
+  /// Flujo completo: verificar -> diálogo -> prompt del sistema -> manejar respuesta.
   /// Devuelve true si el permiso quedó otorgado.
   static Future<bool> pedirPermiso({
     required BuildContext context,
@@ -19,7 +19,7 @@ class PermisosHelper {
       return false;
     }
 
-    // Diálogo educativo ANTES del prompt nativo
+    // Diálogo  ANTES del prompt nativo
     if (!context.mounted) return false;
     final continuar = await showDialog<bool>(
       context: context,
